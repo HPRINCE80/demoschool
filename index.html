@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidya Niketan Inter College — Smart College Portal (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">VN</div>
+      <div class="brand-text">
+        <strong>Vidya Niketan</strong>
+        <span>Inter College • Session 2026–27</span>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Main Modules</div>
+    <nav class="nav-list" id="navList">
+      <button class="nav-btn active" data-module="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-btn" data-module="admissions">
+        <span class="nav-icon">📝</span> Admissions
+      </button>
+      <button class="nav-btn" data-module="fees">
+        <span class="nav-icon">💳</span> Fees & Receipts
+      </button>
+      <button class="nav-btn" data-module="attendance">
+        <span class="nav-icon">✅</span> Attendance
+      </button>
+      <button class="nav-btn" data-module="teachers">
+        <span class="nav-icon">👩‍🏫</span> Teacher Records
+      </button>
+      <button class="nav-btn" data-module="students">
+        <span class="nav-icon">🎓</span> Students Directory
+      </button>
+      <button class="nav-btn" data-module="notices">
+        <span class="nav-icon">📢</span> Fee & Holiday Notices
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>Interactive Live Demo</strong>
+      <p>Saare changes browser mein save rehte hain. College presentation ke baad reset kar sakte ho.</p>
+      <button class="btn btn-secondary btn-sm" style="width:100%;" id="resetDemoBtn">↺ Reset Demo Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Panel -->
+  <div class="main">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+        <div class="page-title">
+          <h1 id="pageHeading">Dashboard Overview</h1>
+          <span id="pageSub">Vidya Niketan Inter College • Class XI & XII (Science, Commerce, Arts)</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="demo-pill">● LIVE DEMO</span>
+        <div class="role-switch" title="Switch demo role view">
+          <span>View:</span>
+          <select id="roleSelect" aria-label="Switch user role">
+            <option value="admin">Principal / Admin</option>
+            <option value="teacher">Teacher</option>
+            <option value="parent">Student / Parent</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="content">
+
+      <!-- ============ 1. DASHBOARD MODULE ============ -->
+      <section class="module active" id="mod-dashboard">
+        <div class="hero-banner">
+          <div>
+            <h2>Welcome to Vidya Niketan Inter College Portal</h2>
+            <p>Ek hi clean system se Online Admission, Fee Collection & Receipt, Daily Attendance, Teacher Records aur Fee/Holiday Notices manage karein.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-light" data-go="admissions">+ New Admission</button>
+            <button class="btn btn-outline-light" data-go="fees">Collect Fee</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Latest Fee & Holiday Notices</h3>
+                <span>Published for students, parents & teachers</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-go="notices">Manage Notices</button>
+            </div>
+            <div class="notice-list" id="dashNotices"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Recent Fee Receipts</h3>
+                <span>Instant auto-generated receipts</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-go="fees">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Receipt</th>
+                    <th>Student</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="dashReceipts"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Available Streams (Class XI & XII)</h3>
+              <span>Session 2026–27 Annual Fee Structure</span>
+            </div>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:0;">
+            <div class="kpi-card" style="box-shadow:none; background:var(--surface-alt);">
+              <div class="kpi-label">Science (PCM)</div>
+              <div class="kpi-value" style="font-size:1.25rem; margin-top:4px;">₹18,000 / yr</div>
+              <div class="kpi-sub">Physics, Chem, Maths, Eng, CS</div>
+            </div>
+            <div class="kpi-card" style="box-shadow:none; background:var(--surface-alt);">
+              <div class="kpi-label">Science (PCB)</div>
+              <div class="kpi-value" style="font-size:1.25rem; margin-top:4px;">₹18,000 / yr</div>
+              <div class="kpi-sub">Physics, Chem, Bio, Eng, PE</div>
+            </div>
+            <div class="kpi-card" style="box-shadow:none; background:var(--surface-alt);">
+              <div class="kpi-label">Commerce</div>
+              <div class="kpi-value" style="font-size:1.25rem; margin-top:4px;">₹15,000 / yr</div>
+              <div class="kpi-sub">Accounts, BST, Eco, Eng</div>
+            </div>
+            <div class="kpi-card" style="box-shadow:none; background:var(--surface-alt);">
+              <div class="kpi-label">Arts / Humanities</div>
+              <div class="kpi-value" style="font-size:1.25rem; margin-top:4px;">₹13,000 / yr</div>
+              <div class="kpi-sub">History, Civics, Geo, Hindi, Eng</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. ADMISSIONS MODULE ============ -->
+      <section class="module" id="mod-admissions">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Online Admission Form (2026–27)</h3>
+                <span>Approve hone par student seedha directory mein add ho jayega</span>
+              </div>
+            </div>
+            <form id="admissionForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="admName">Student Full Name</label>
+                  <input id="admName" class="form-control" type="text" placeholder="e.g. Aman Verma" required />
+                </div>
+                <div class="form-group">
+                  <label for="admParent">Father / Guardian Name</label>
+                  <input id="admParent" class="form-control" type="text" placeholder="e.g. Suresh Verma" required />
+                </div>
+                <div class="form-group">
+                  <label for="admClass">Class Applying For</label>
+                  <select id="admClass" class="form-control" required>
+                    <option value="Class 11">Class 11</option>
+                    <option value="Class 12">Class 12</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="admStream">Stream</label>
+                  <select id="admStream" class="form-control" required>
+                    <option value="Science (PCM)">Science (PCM) — ₹18,000</option>
+                    <option value="Science (PCB)">Science (PCB) — ₹18,000</option>
+                    <option value="Commerce">Commerce — ₹15,000</option>
+                    <option value="Arts / Humanities">Arts / Humanities — ₹13,000</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="admMarks">Previous Class %</label>
+                  <input id="admMarks" class="form-control" type="text" placeholder="e.g. 86%" required />
+                </div>
+                <div class="form-group">
+                  <label for="admPhone">Mobile Number</label>
+                  <input id="admPhone" class="form-control" type="tel" placeholder="10-digit mobile" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Admission Application</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Admission Workflow</h3>
+                <span>Simple 3-step digital process</span>
+              </div>
+            </div>
+            <div class="notice-list">
+              <div class="notice-item Admission">
+                <div class="notice-head"><h4>1. Student Applies Online</h4><span class="badge badge-admission">Step 1</span></div>
+                <p class="notice-body">Parent ya student form bharte hi instant Application ID (`ADM-2026-XXX`) milta hai.</p>
+              </div>
+              <div class="notice-item Exam">
+                <div class="notice-head"><h4>2. Principal / Office Verification</h4><span class="badge badge-info">Step 2</span></div>
+                <p class="notice-body">Marks aur documents check karke ek click mein <strong>Approve</strong> karein.</p>
+              </div>
+              <div class="notice-item" style="border-left-color:var(--success);">
+                <div class="notice-head"><h4>3. Auto Enrollment & Fee Ledger</h4><span class="badge badge-paid">Step 3</span></div>
+                <p class="notice-body">Approve hote hi student ka record, roll number aur annual fee account auto-create ho jata hai.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Recent Admission Applications</h3>
+              <span>Click "Approve" to enroll student live</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App ID</th>
+                  <th>Student Name</th>
+                  <th>Class & Stream</th>
+                  <th>Prev %</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th class="admin-only">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admissionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. FEES & RECEIPTS MODULE ============ -->
+      <section class="module" id="mod-fees">
+        <div class="kpi-grid" id="feeKpis"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Student Fee Ledger</h3>
+              <span>Filter by payment status or collect fee with instant printable receipt</span>
+            </div>
+            <div class="toolbar" style="margin-bottom:0;">
+              <input id="feeSearch" class="form-control" type="text" placeholder="Search student or ID..." />
+              <select id="feeFilter" class="form-control" style="max-width:160px;">
+                <option value="all">All Status</option>
+                <option value="paid">Fully Paid</option>
+                <option value="partial">Partial</option>
+                <option value="due">Pending Due</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Class & Stream</th>
+                  <th>Total Fee</th>
+                  <th>Paid</th>
+                  <th>Balance</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="feesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Generated Fee Receipts History</h3>
+              <span>Click View Receipt to print or save PDF</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Receipt No</th>
+                  <th>Date</th>
+                  <th>Student</th>
+                  <th>Mode</th>
+                  <th>Amount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="receiptsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. ATTENDANCE MODULE ============ -->
+      <section class="module" id="mod-attendance">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Daily Attendance Register</h3>
+              <span id="attDateLabel">Today's Live Attendance</span>
+            </div>
+            <div class="sub-tabs" role="tablist">
+              <button class="sub-tab active" data-att-tab="students">Students Attendance</button>
+              <button class="sub-tab" data-att-tab="teachers">Teachers Attendance</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="attSummaryKpis"></div>
+
+          <div class="toolbar" style="justify-content:space-between;">
+            <span style="font-size:0.84rem; color:var(--text-muted);">Click <strong>P</strong> (Present), <strong>A</strong> (Absent), or <strong>L</strong> (Leave) to update live.</span>
+            <button class="btn btn-success btn-sm teacher-or-admin" id="markAllPresentBtn">✓ Mark All Present</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr id="attTableHead"></tr>
+              </thead>
+              <tbody id="attTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. TEACHER RECORDS MODULE ============ -->
+      <section class="module" id="mod-teachers">
+        <div class="card admin-only">
+          <div class="card-header">
+            <div>
+              <h3>Add New Teacher Record</h3>
+              <span>Maintain faculty subject, qualification, salary & status</span>
+            </div>
+          </div>
+          <form id="teacherForm">
+            <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              <div class="form-group">
+                <label for="tchName">Teacher Name</label>
+                <input id="tchName" class="form-control" type="text" placeholder="e.g. Mr. Vivek Mishra" required />
+              </div>
+              <div class="form-group">
+                <label for="tchSubject">Subject</label>
+                <input id="tchSubject" class="form-control" type="text" placeholder="e.g. Computer Science" required />
+              </div>
+              <div class="form-group">
+                <label for="tchQual">Qualification</label>
+                <input id="tchQual" class="form-control" type="text" placeholder="e.g. MCA, B.Ed." required />
+              </div>
+              <div class="form-group">
+                <label for="tchClasses">Assigned Classes</label>
+                <input id="tchClasses" class="form-control" type="text" placeholder="e.g. 11 & 12 (Sci)" required />
+              </div>
+              <div class="form-group">
+                <label for="tchPhone">Phone</label>
+                <input id="tchPhone" class="form-control" type="tel" placeholder="10-digit mobile" required />
+              </div>
+              <div class="form-group">
+                <label for="tchSalary">Monthly Salary (₹)</label>
+                <input id="tchSalary" class="form-control" type="number" min="5000" value="38000" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Save Teacher Record</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Faculty / Teacher Directory</h3>
+              <span>Total staff records maintained</span>
+            </div>
+            <input id="teacherSearch" class="form-control" style="max-width:240px;" type="text" placeholder="Search name or subject..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name & Qualification</th>
+                  <th>Subject</th>
+                  <th>Classes</th>
+                  <th>Phone</th>
+                  <th class="admin-only">Salary</th>
+                  <th>Status</th>
+                  <th class="admin-only">Action</th>
+                </tr>
+              </thead>
+              <tbody id="teachersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. STUDENTS DIRECTORY MODULE ============ -->
+      <section class="module" id="mod-students">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Students Directory (Class XI & XII)</h3>
+              <span>All enrolled students with parent contact & fee status</span>
+            </div>
+            <div class="toolbar" style="margin-bottom:0;">
+              <input id="studentSearch" class="form-control" type="text" placeholder="Search student, roll, ID..." />
+              <select id="studentClassFilter" class="form-control" style="max-width:150px;">
+                <option value="all">All Classes</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID / Roll</th>
+                  <th>Student Name</th>
+                  <th>Class & Stream</th>
+                  <th>Guardian & Phone</th>
+                  <th>Attendance</th>
+                  <th>Fee Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. NOTICES MODULE (FEE & HOLIDAY) ============ -->
+      <section class="module" id="mod-notices">
+        <div class="grid-2">
+          <div class="card teacher-or-admin">
+            <div class="card-header">
+              <div>
+                <h3>Publish Fee / Holiday Notice</h3>
+                <span>Instantly appears on Dashboard & Notice Board</span>
+              </div>
+            </div>
+            <form id="noticeForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ntcType">Notice Type</label>
+                  <select id="ntcType" class="form-control">
+                    <option value="Fee">💳 Fee Notice</option>
+                    <option value="Holiday">🏖️ Holiday Notice</option>
+                    <option value="Exam">📝 Exam Notice</option>
+                    <option value="Admission">🎓 Admission Notice</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ntcDeadline">Effective / Last Date</label>
+                  <input id="ntcDeadline" class="form-control" type="date" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="ntcTitle">Notice Headline</label>
+                <input id="ntcTitle" class="form-control" type="text" placeholder="e.g. Republic Day Holiday / Q4 Fee Reminder" required />
+              </div>
+              <div class="form-group">
+                <label for="ntcAudience">Target Audience</label>
+                <select id="ntcAudience" class="form-control">
+                  <option value="All Students & Parents">All Students & Parents</option>
+                  <option value="All Staff & Students">All Staff & Students</option>
+                  <option value="Class 12 (All Streams)">Class 12 (All Streams)</option>
+                  <option value="Class 11 (All Streams)">Class 11 (All Streams)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ntcBody">Notice Details</label>
+                <textarea id="ntcBody" class="form-control" rows="4" placeholder="Write complete circular details here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">📢 Publish Notice Live</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Live Notice Board</h3>
+                <span>Filter by Fee, Holiday, Exam or Admission</span>
+              </div>
+              <select id="noticeFilter" class="form-control" style="max-width:150px;">
+                <option value="All">All Notices</option>
+                <option value="Fee">Fee Notices</option>
+                <option value="Holiday">Holidays</option>
+                <option value="Exam">Exams</option>
+                <option value="Admission">Admissions</option>
+              </select>
+            </div>
+            <div class="notice-list" id="allNoticesList"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Collect Fee Modal -->
+<div class="overlay" id="payOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <h3>Collect Tuition Fee</h3>
+        <span style="font-size:0.8rem; color:var(--text-muted);" id="payStudentSub">Student info</span>
+      </div>
+      <button class="close-btn" data-close="payOverlay">✕</button>
+    </div>
+    <form id="payForm">
+      <input type="hidden" id="payStudentId" />
+      <div class="form-group">
+        <label>Current Pending Balance</label>
+        <input id="payBalance" class="form-control" type="text" readonly style="font-weight:700; color:var(--danger);" />
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="payAmount">Amount Paying Now (₹)</label>
+          <input id="payAmount" class="form-control" type="number" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="payMode">Payment Mode</label>
+          <select id="payMode" class="form-control">
+            <option value="UPI / Online">UPI / Online</option>
+            <option value="Cash (Office)">Cash (Office)</option>
+            <option value="Debit / Credit Card">Debit / Credit Card</option>
+            <option value="Cheque / DD">Cheque / DD</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success" style="width:100%;">Confirm Payment & Generate Receipt</button>
+    </form>
+  </div>
+</div>
+
+<!-- Fee Receipt Printable Modal -->
+<div class="overlay" id="receiptOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header no-print">
+      <h3>Official Fee Receipt</h3>
+      <button class="close-btn" data-close="receiptOverlay">✕</button>
+    </div>
+    <div class="receipt-box" id="receiptContent"></div>
+    <div class="no-print" style="display:flex; gap:10px;">
+      <button class="btn btn-primary" style="flex:1;" id="printReceiptBtn">🖨️ Print / Save PDF</button>
+      <button class="btn btn-secondary" data-close="receiptOverlay">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
